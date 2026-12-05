@@ -1,0 +1,2 @@
+# The catalogue rebuilds the package on Linux and compares bytes: line endings are LF everywhere.
+* text=auto eol=lf

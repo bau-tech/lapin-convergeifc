@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "id": "bau-tech.convergeifc",
+  "name": "Converge IFC",
+  "summary": "Send the project as IFC to a Converge IFC server, a common data environment (ISO 19650), and get the models there into Lapin.",
+  "description": "File → Collaborate → Converge IFC: Send… sends the whole project as one IFC file, as a new file or a new version of one, into a project on the server, or into a new project made from the dialog (for the server's and workspaces' administrators). Converge IFC: Get… shows the server's models with their turning preview, downloads the chosen version, checks it against the server's checksum and opens the IFC import: recognised, as references or linked; getting a newer version of a linked model reads the link again. Converge IFC: BCF topics… syncs the project's BCF topics (Model remarks) with the project's topics on the server: new topics both ways, the later change winning, comments and viewpoints added, statuses spelled as the project lists them. You need an account on your firm's Converge IFC server and a personal API token, kept in the computer's secure store. Desktop app only.",
+  "screenshots": [
+    "screenshot.webp",
+    "screenshot-2.webp",
+    "screenshot-3.webp",
+    "screenshot-4.webp",
+    "screenshot-5.webp"
+  ],
+  "version": "1.0.0",
+  "author": {
+    "name": "bau-tech",
+    "github": "bau-tech"
+  },
+  "license": "MIT",
+  "lapin": ">=0.1.2557",
+  "kind": "module",
+  "tags": [
+    "ifc",
+    "cde",
+    "iso19650",
+    "collaboration"
+  ],
+  "languages": [
+    "en",
+    "da",
+    "de",
+    "el",
+    "es",
+    "fr",
+    "it",
+    "lo",
+    "lt",
+    "pl",
+    "pt",
+    "ro",
+    "ru",
+    "sv",
+    "th",
+    "uk",
+    "zh"
+  ],
+  "permissions": [
+    "full"
+  ],
+  "engine": {
+    "assembly": "Lapin.ConvergeIfc.dll"
+  },
+  "contract": "1.1",
+  "ui": {},
+  "sdk": "1.1",
+  "contents": {
+    "file": "bau-tech.convergeifc-1.0.0.lapinext",
+    "items": [
+      "File → Collaborate → Converge IFC: Send…",
+      "File → Collaborate → Converge IFC: Get…",
+      "File → Collaborate → Converge IFC: BCF topics…"
+    ]
+  }
+}

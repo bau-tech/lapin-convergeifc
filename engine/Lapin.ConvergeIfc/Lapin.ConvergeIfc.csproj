@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    The Converge IFC connector's engine half: plain HttpClient, no library of another's. The platform's assemblies are the
+    app's own at run time (Private="false"): the package carries this assembly alone.
+  -->
+  <PropertyGroup>
+    <AssemblyName>Lapin.ConvergeIfc</AssemblyName>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="$(LapinPro)/engine/src/Model/Lapin.Model/Lapin.Model.csproj" Private="false" />
+    <ProjectReference Include="$(LapinPro)/engine/src/Platform/Lapin.Platform/Lapin.Platform.csproj" Private="false" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- The queries' arguments, as the MCP bridge and Python read them (scripts/pack.mjs makes the file before the build). -->
+    <EmbeddedResource Include="$(CommandCatalogue)" LogicalName="Lapin.catalogue.json" Condition="'$(CommandCatalogue)' != ''" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Lapin.ConvergeIfc.Tests" />
+  </ItemGroup>
+</Project>

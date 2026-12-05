@@ -1,0 +1,14 @@
+<Project>
+  <!-- As Lapin's own engine projects are built (lapin-pro engine/Directory.Build.props). -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+  <Target Name="NeedLapinPro" BeforeTargets="Restore;CollectPackageReferences;ResolveProjectReferences">
+    <Error Condition="'$(LapinPro)' == '' Or !Exists('$(LapinPro)/engine/Lapin.slnx')" Text="Give the lapin-pro checkout: -p:LapinPro=&lt;folder&gt;" />
+  </Target>
+</Project>
