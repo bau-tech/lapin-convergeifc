@@ -40,7 +40,23 @@ public static class ConvergeDrawings
     public static Entity? Find(IQueryContext q, string id) => Views.Find(q.Model, id) is { } v && v.Str("kind") is "plan" or "section" ? v : null;
 
     /// <summary>The view as DXF, in the coordinates <see cref="Place"/> says.</summary>
-    public static byte[] Dxf(IQueryContext q, Entity view) => Views.Dxf(q, view, "internal");
+    public static byte[] Dxf(IQueryContext q, Entity view)
+    {
+        // Views.Dxf gained an optional parameter (profile) in newer Lapin releases; a call compiled against one signature
+        // fails with MissingMethodException on the other. Looked up by reflection, so one package runs on both.
+        var m = typeof(Views).GetMethods(System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static)
+            .Where(x => x.Name == "Dxf" && x.ReturnType == typeof(byte[]))
+            .Select(x => (Method: x, Params: x.GetParameters()))
+            .Where(x => x.Params.Length >= 3 && x.Params[0].ParameterType == typeof(IQueryContext) && x.Params[1].ParameterType == typeof(Entity) && x.Params[2].ParameterType == typeof(string))
+            .OrderBy(x => x.Params.Length)
+            .FirstOrDefault();
+        if (m.Method == null) throw new InvalidOperationException("This Lapin has no Views.Dxf this module can call.");
+        var args = new object?[m.Params.Length];
+        args[0] = q; args[1] = view; args[2] = "internal";
+        for (var i = 3; i < args.Length; i++) args[i] = m.Params[i].HasDefaultValue ? m.Params[i].DefaultValue : null;
+        try { return (byte[])m.Method.Invoke(null, args)!; }
+        catch (System.Reflection.TargetInvocationException e) when (e.InnerException != null) { System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(e.InnerException).Throw(); throw; }
+    }
 
     /// <summary>Where the view's DXF lies in the model; null (with the reason in <see cref="SectionProblem"/>) for a section that cannot be placed.</summary>
     public static DrawingPlace? Place(IQueryContext q, Entity view)
