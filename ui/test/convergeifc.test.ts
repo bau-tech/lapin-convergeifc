@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { codeOf, gettable, ifcName, isProjectCode, ISSUED, issued, linkOf, NEW_FILE, overLink, secretKey, sendable, CONVERGE_SERVER, pageServer, sendArgs, sendTarget, serverOf, withSent, type ConvergeFile } from '../src/convergeifc';
+import { codeOf, gettable, ifcName, isProjectCode, ISSUED, issued, linkOf, NEW_FILE, overLink, secretKey, sendable, CONVERGE_SERVER, pageServer, sendArgs, nativeName, sendTarget, serverOf, withSent, type ConvergeFile } from '../src/convergeifc';
 
 const file = (id: string, fileName: string): ConvergeFile => ({ id, fileName, versionNo: 1, revisionCode: 'P01.1', status: 'WIP', sha256: '', sizeBytes: 1 });
 
@@ -16,7 +16,10 @@ describe('the Converge IFC connector', () => {
     const said = ['Converge IFC: Send…', 'Converge IFC: Get…', 'Send to Converge IFC', 'Get from Converge IFC', 'Send as', 'New file', 'New version', 'New project', 'Code', 'Create', 'Workspace', 'Drawings', 'Plans and sections go with the model as DXF and are placed in it on the server.', 'Floor plan', 'Section', 'placed in the model', 'sent, not placed', 'Sending drawings', 'Converge IFC: BCF topics…', 'Use the Converge IFC server', 'No account yet?', 'Sign up', 'Make a token', 'BCF topics on Converge IFC', 'Topics here', 'Sync', 'Get only', 'Sent:', 'Got:', 'changed later on the server: theirs kept.', 'BCF topics synced with Converge IFC.', 'Sending topics', 'Get…', 'Downloading from the server', 'Uploading to the server',
       'Make a token on the server, in the account menu under API tokens. Lapin never writes it into the project, its settings or a report.',
       'Not signed out: try again.', overLink('Hall'), 'Signed in, but the token could not be kept on this computer.', ISSUED,
-      'Sent: Hall.ifc, now at P01.2.', 'Nothing sent: Hall.ifc is already like this on the server, at P01.2.'];
+      'Sent: Hall.ifc, now at P01.2.', 'Nothing sent: Hall.ifc is already like this on the server, at P01.2.',
+      'Also send the Lapin file', 'Original Lapin file: nothing lost', 'The IFC, imported', 'Saving the Lapin file', 'Downloading the Lapin file',
+      'The Lapin file is the whole project, with its history: everyone who can read this server project can download it.',
+      'The original Lapin file is saved here:', 'An original Lapin file is on the server for this version.', 'There is no Lapin file on the server for this version: the IFC is imported.', 'Open in a new Lapin window', 'Show in folder'];
     for (const lang of LANGUAGES) expect(said.filter((s) => !translates(table(lang), s)), lang).toEqual([]);
   });
 
@@ -107,5 +110,13 @@ describe('a new project on the server', () => {
     expect(codeOf('Ωμέγα')).toBe('');
     expect(isProjectCode('VILLA2')).toBe(true);
     for (const bad of ['A', 'TOOLONGCODE', 'A-B', '']) expect(isProjectCode(bad), bad).toBe(false);
+  });
+
+  it('names the Lapin file kept with an IFC like the engine does', () => {
+    expect(nativeName('Haus.ifc')).toBe('Haus.lapin');
+    expect(nativeName('Haus.IFCZIP')).toBe('Haus.lapin');
+    expect(nativeName('Haus v2.ifc')).toBe('Haus v2.lapin');
+    expect(nativeName('a\b/Haus.ifc')).toBe('Haus.lapin');
+    expect(nativeName('.ifc')).toBe('model.lapin');
   });
 });

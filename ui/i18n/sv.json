@@ -58,7 +58,18 @@
     "BCF topics got from Converge IFC.": "BCF-ämnen hämtade från Converge IFC.",
     "Sending the topics": "Skickar ämnena",
     "Getting the topics": "Hämtar ämnena",
-    "Sending topics": "Skickar ämnen"
+    "Sending topics": "Skickar ämnen",
+    "Also send the Lapin file": "Skicka även Lapin-filen",
+    "Original Lapin file: nothing lost": "Original-Lapin-fil: inget går förlorat",
+    "The IFC, imported": "IFC-filen, importerad",
+    "The Lapin file is the whole project, with its history: everyone who can read this server project can download it.": "Lapin-filen är hela projektet med dess historik: alla som kan läsa det här serverprojektet kan hämta den.",
+    "Saving the Lapin file": "Sparar Lapin-filen",
+    "Downloading the Lapin file": "Hämtar Lapin-filen",
+    "The original Lapin file is saved here:": "Den ursprungliga Lapin-filen är sparad här:",
+    "Open in a new Lapin window": "Öppna i ett nytt Lapin-fönster",
+    "Show in folder": "Visa i mappen",
+    "An original Lapin file is on the server for this version.": "Det finns en ursprunglig Lapin-fil på servern för den här versionen.",
+    "There is no Lapin file on the server for this version: the IFC is imported.": "Det finns ingen Lapin-fil på servern för den här versionen: IFC-filen importeras."
   },
   "patterns": [
     [

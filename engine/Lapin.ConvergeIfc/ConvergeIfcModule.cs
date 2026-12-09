@@ -179,6 +179,49 @@ public sealed class ConvergeIfcModule : ILapinModule
             return results;
         });
 
+        // The project's own file (ConvergeNative) kept next to the IFC: `data` (base64, from project.saveBytes) written to a file of this module's
+        // own, sent as <model>.lapin (a new file, or a new version of the one sent before, found by its name), the file removed after.
+        r.Query("convergeifc.sendNative", (q, a) =>
+        {
+            var projectId = Required(a, "projectId");
+            var name = Required(a, "fileName");
+            byte[] data;
+            try { data = Convert.FromBase64String(Required(a, "data")); }
+            catch (FormatException) { throw new CommandException("The project's file is damaged."); }
+            var path = ConvergeServer.TempPath(name);
+            try
+            {
+                File.WriteAllBytes(path, data);
+                var was = _server.AllFiles(projectId, q.Cancellation).FirstOrDefault(f => string.Equals(f.FileName, name, StringComparison.OrdinalIgnoreCase));
+                var s = _server.Send(projectId, path, name, was?.Id, q.Progress, q.Cancellation);
+                return new JsonObject { ["id"] = s.Id, ["fileName"] = s.FileName, ["revisionCode"] = s.RevisionCode, ["created"] = s.Created, ["unchanged"] = s.Unchanged };
+            }
+            finally { ConvergeServer.Discard(path); }
+        });
+
+        // The Lapin file that goes with a version of an IFC file (null when there is none): {id, versionNo, revisionCode, fileName}.
+        r.Query("convergeifc.nativeFor", (q, a) =>
+        {
+            var containerId = Required(a, "containerId");
+            if (a["versionNo"] is not JsonValue v || !v.TryGetValue<int>(out var versionNo)) throw new CommandException("Which version?");
+            var ifc = _server.GetFile(containerId, q.Cancellation);
+            var name = ConvergeNative.FileName(ifc.FileName);
+            var projectId = Required(a, "projectId");
+            var native = _server.AllFiles(projectId, q.Cancellation).FirstOrDefault(f => string.Equals(f.FileName, name, StringComparison.OrdinalIgnoreCase));
+            if (native == null) return null;
+            var hit = ConvergeNative.Match(_server.Versions(containerId, q.Cancellation), _server.Versions(native.Id, q.Cancellation), versionNo);
+            return hit == null ? null : new JsonObject { ["id"] = native.Id, ["fileName"] = native.FileName, ["versionNo"] = hit.VersionNo, ["revisionCode"] = hit.RevisionCode };
+        });
+
+        // A version of the Lapin file downloaded, its checksum checked, handed back as base64 for project.openBytes (nothing kept on disk).
+        r.Query("convergeifc.fetchNative", (q, a) =>
+        {
+            if (a["versionNo"] is not JsonValue v || !v.TryGetValue<int>(out var versionNo)) throw new CommandException("Which version?");
+            var f = _server.Fetch(Required(a, "containerId"), versionNo, q.Progress, q.Cancellation);
+            try { return new JsonObject { ["name"] = f.FileName, ["data"] = Convert.ToBase64String(File.ReadAllBytes(f.Path)), ["revisionCode"] = f.RevisionCode }; }
+            finally { ConvergeServer.Discard(f.Path); }
+        });
+
         // The project's remarks (its BCF topics) sent to the server project's topics (BCF 3.0 API), each under its own GUID: new topics made, fields changed
         // here after the server's last change sent, comments and viewpoints the server lacks added (ConvergeIssues).
         r.Query("convergeifc.sendIssues", (q, a) =>
@@ -199,6 +242,31 @@ public sealed class ConvergeIfcModule : ILapinModule
             }
             catch { ConvergeServer.Discard(path); throw; }
             return new JsonObject { ["path"] = path };
+        });
+
+        // A Lapin file this connector kept, opened in a new Lapin window (this program, the file on its command line): the project open here is
+        // left as it is. Lapin's extensions have no call that opens a project in the window they run in.
+        r.Query("convergeifc.openNative", (_, a) =>
+        {
+            var path = ConvergeNative.Kept((string?)a["path"], lapinOnly: true);
+            var exe = ConvergeNative.LapinProgram() ?? throw new CommandException("Lapin's program was not found next to its engine: open the file with File → Open.");
+            var start = new ProcessStartInfo(exe) { UseShellExecute = false };
+            start.ArgumentList.Add(path);
+            try { Process.Start(start); }
+            catch (Exception e) when (e is System.ComponentModel.Win32Exception or InvalidOperationException) { throw new CommandException($"Lapin could not be started: {e.Message}"); }
+            return new JsonObject { ["opened"] = path };
+        });
+
+        // A file this connector kept, shown in the system's file manager.
+        r.Query("convergeifc.reveal", (_, a) =>
+        {
+            var path = ConvergeNative.Kept((string?)a["path"], lapinOnly: false);
+            ProcessStartInfo start;
+            if (OperatingSystem.IsWindows()) { start = new ProcessStartInfo("explorer.exe") { UseShellExecute = false }; start.ArgumentList.Add($"/select,{path}"); }
+            else start = new ProcessStartInfo(Path.GetDirectoryName(path)!) { UseShellExecute = true };
+            try { Process.Start(start); }
+            catch (Exception e) when (e is System.ComponentModel.Win32Exception or InvalidOperationException) { throw new CommandException($"The folder could not be shown: {e.Message}"); }
+            return new JsonObject { ["shown"] = path };
         });
 
         // The server's sign-up or its API tokens page in the system's browser, for the sign-in (no other page, no other address).

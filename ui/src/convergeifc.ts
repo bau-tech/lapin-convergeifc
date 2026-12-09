@@ -196,6 +196,34 @@ export async function sendToServer(a: SendArgs): Promise<ConvergeSent> {
   }
 }
 
+/** The Lapin file's name kept with an IFC file (the engine's ConvergeNative.FileName): <model>.lapin. */
+export function nativeName(ifcFileName: string): string {
+  const base = ifcFileName.replace(/\\/g, '/').split('/').pop() ?? '';
+  const stem = base.replace(/\.ifczip$/i, '').replace(/\.ifc$/i, '');
+  return `${stem || 'model'}.lapin`;
+}
+
+const NATIVE_KEY = 'lapin.convergeifc.native';
+/** Whether Send also sends the project's own file: on until the user turns it off. */
+export const nativeChosen = (): boolean => read(NATIVE_KEY) !== 'off';
+export const keepNativeChoice = (on: boolean) => write(NATIVE_KEY, on ? 'on' : 'off');
+
+/** What became of the project's own file sent with the model. */
+export interface NativeSent { id: string; fileName: string; revisionCode: string; created: boolean; unchanged: boolean }
+
+/**
+ * The project as a Lapin file (project.saveBytes: the project stays as it is, bound to no other file) sent next to the IFC just sent,
+ * as <model>.lapin, a new version of the one sent before. Sent after the IFC: the server's upload times tell which goes with which.
+ */
+export async function sendNativeToServer(projectId: string, sent: ConvergeSent): Promise<NativeSent> {
+  beginProgress('Sending to Converge IFC', 'Saving the Lapin file', cancel);
+  try {
+    const fileName = nativeName(sent.fileName);
+    const saved = await call<{ data: string }>('project.saveBytes', { name: fileName }, { long: true });
+    return await ask<NativeSent>('convergeifc.sendNative', { projectId, fileName, data: saved.data }, true);
+  } finally { endProgress(); }
+}
+
 /** A floor plan or section of the project that Send can carry along as DXF; problem: why it will be sent but not placed in the model. */
 export interface DrawingView { id: string; name: string; kind: 'plan' | 'section'; storey?: string | null; problem?: string | null }
 /** What became of one drawing sent with the model. */
@@ -229,6 +257,30 @@ export function withSent(files: ConvergeFile[], sent: ConvergeSent): ConvergeFil
   };
   return was ? files.map((f) => (f.id === sent.id ? now : f)) : [...files, now];
 }
+
+/** The Lapin file that goes with a version of an IFC file, when the server has one (a send of this extension made it). */
+export interface NativeFound { id: string; fileName: string; versionNo: number; revisionCode: string }
+export const findNative = (projectId: string, containerId: string, versionNo: number) =>
+  ask<NativeFound | null>('convergeifc.nativeFor', { projectId, containerId, versionNo });
+
+/**
+ * The original Lapin file downloaded, its checksum checked, and kept in the folder of its server file; its path. Lapin's SDK has no
+ * call that opens a project in the open window (the app resets the window's panes and views itself), so the dialog offers to open
+ * it in a new Lapin window (openNative) or to show it in the folder, and the project open here stays as it is.
+ */
+export async function getNativeFromServer(n: NativeFound): Promise<string> {
+  const target = (await ask<{ path: string }>('convergeifc.keptPath', { containerId: n.id, fileName: n.fileName })).path;
+  beginProgress('Getting from Converge IFC', 'Downloading the Lapin file', cancel);
+  let got: ConvergeFetched;
+  try { got = await ask<ConvergeFetched>('convergeifc.fetch', { containerId: n.id, versionNo: n.versionNo, path: target }, true); }
+  finally { endProgress(); }
+  return got.path;
+}
+
+/** The original Lapin file opened in a new Lapin window; the project open here is left as it is. */
+export const openNative = (path: string) => ask('convergeifc.openNative', { path });
+/** A file this connector kept, shown in the file manager. */
+export const revealFile = (path: string) => ask('convergeifc.reveal', { path });
 
 /** A link of the project (link.list), as far as a fetch needs it. */
 export interface LinkInfo { id: string; name: string; path?: string | null }

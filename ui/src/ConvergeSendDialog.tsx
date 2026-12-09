@@ -7,7 +7,7 @@ import { useEffect, useState } from 'react';
 import { useUi, useSession, projectTitle } from '@lapin/sdk';
 import { X } from 'lucide-react';
 import { backdropClose } from './backdrop';
-import { chosenDrawings, codeOf, createProject, isProjectCode, ISSUED, issued, keepDrawings, listDrawings, listFiles, listWorkspaces, NEW_FILE, sendDrawings, sendable, sendTarget, sendToServer, useConverge, withSent, type ConvergeFile, type ConvergeSent, type ConvergeWorkspace, type DrawingSent, type DrawingView } from './convergeifc';
+import { chosenDrawings, codeOf, createProject, isProjectCode, ISSUED, issued, keepDrawings, keepNativeChoice, listDrawings, listFiles, listWorkspaces, nativeChosen, NEW_FILE, sendDrawings, sendNativeToServer, sendable, sendTarget, sendToServer, useConverge, withSent, type ConvergeFile, type ConvergeSent, type ConvergeWorkspace, type DrawingSent, type DrawingView, type NativeSent } from './convergeifc';
 import { TurntablePreview, useModelPreview } from './ModelPreview';
 import { message, SignedIn, SignInButton, SignInFields, useAccountProjects, useSignInForm, WIDE } from './ConvergeAccount';
 
@@ -32,6 +32,10 @@ export function ConvergeSendDialog() {
   const [views, setViews] = useState<DrawingView[]>([]);
   const [picked, setPicked] = useState<string[]>(() => chosenDrawings(path));
   const [drawn, setDrawn] = useState<DrawingSent[] | null>(null);
+  /** The project's own file (.lapin) goes with the model, so Get can open the original: on until turned off. */
+  const [withNative, setWithNative] = useState(nativeChosen);
+  const [native, setNative] = useState<NativeSent | null>(null);
+  const [nativeError, setNativeError] = useState<string | null>(null);
 
   useEffect(() => {
     let live = true;
@@ -88,12 +92,16 @@ export function ConvergeSendDialog() {
   const preview = useModelPreview(account && !draft && mode === 'version' ? file : '');
 
   const doSend = async () => {
-    setBusy(true); setError(null); setSent(null); setDrawn(null);
+    setBusy(true); setError(null); setSent(null); setDrawn(null); setNative(null); setNativeError(null);
     try {
       const r = await sendToServer({ projectId: project, fileId: mode === 'new' ? NEW_FILE : file, name, schema });
       // The file chosen at once, listed as the send told it, so the next send adds a version to it whatever happens to the
       // drawings or to the server's list, asked for afterwards.
       setFiles((list) => withSent(list, r)); setMode('version'); setFile(r.id); setSent(r);
+      // The project's own file next to it: a failure of it does not undo the IFC, it is said beside it.
+      if (withNative) {
+        try { setNative(await sendNativeToServer(project, r)); } catch (e) { setNativeError(message(e)); }
+      }
       // The drawings go with the model, placed in the file just sent (also when the model itself had not changed).
       if (sending.length) setDrawn(await sendDrawings(project, r, sending));
       setFiles(sendable(await listFiles(project)));
@@ -171,6 +179,12 @@ export function ConvergeSendDialog() {
                   </div>
                 </div>
               )}
+              {!draft && (
+                <label style={{ display: 'flex', gap: 6, alignItems: 'baseline', margin: '8px 0' }}>
+                  <input type="checkbox" className="converge-native" checked={withNative} disabled={busy} onChange={(e) => { setWithNative(e.target.checked); keepNativeChoice(e.target.checked); }} />
+                  <span>Also send the Lapin file</span>
+                </label>
+              )}
               {preview && <TurntablePreview src={preview} />}
               {locked && <p className="error small" data-testid="converge-issued">{ISSUED}</p>}
               {chosen && !chosen.canUpload && <p className="error small">Your roles in this project do not allow sending files.</p>}
@@ -185,6 +199,9 @@ export function ConvergeSendDialog() {
                   ))}
                 </ul>
               )}
+              {withNative && !draft && <p className="muted small">The Lapin file is the whole project, with its history: everyone who can read this server project can download it.</p>}
+              {native && <p className="small" data-testid="converge-native-sent" data-no-i18n>{native.unchanged ? `${native.fileName}: already like this on the server, at ${native.revisionCode}.` : `${native.fileName}: now at ${native.revisionCode}.`}</p>}
+              {nativeError && <p className="error small" data-testid="converge-native-error" data-no-i18n>{nativeError}</p>}
               {sent && <p data-testid="converge-sent">{sent.unchanged ? `Nothing sent: ${sent.fileName} is already like this on the server, at ${sent.revisionCode}.` : `Sent: ${sent.fileName}, now at ${sent.revisionCode}.`}</p>}
             </>
           )}

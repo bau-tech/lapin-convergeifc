@@ -58,7 +58,18 @@
     "BCF topics got from Converge IFC.": "รับหัวข้อ BCF จาก Converge IFC แล้ว",
     "Sending the topics": "กำลังส่งหัวข้อ",
     "Getting the topics": "กำลังรับหัวข้อ",
-    "Sending topics": "กำลังส่งหัวข้อ"
+    "Sending topics": "กำลังส่งหัวข้อ",
+    "Also send the Lapin file": "ส่งไฟล์ Lapin ไปด้วย",
+    "Original Lapin file: nothing lost": "ไฟล์ Lapin ต้นฉบับ: ไม่สูญเสียอะไรเลย",
+    "The IFC, imported": "IFC ที่นำเข้า",
+    "The Lapin file is the whole project, with its history: everyone who can read this server project can download it.": "ไฟล์ Lapin คือโครงการทั้งหมดพร้อมประวัติ: ทุกคนที่อ่านโครงการนี้บนเซิร์ฟเวอร์ได้สามารถดาวน์โหลดไฟล์นี้ได้",
+    "Saving the Lapin file": "กำลังบันทึกไฟล์ Lapin",
+    "Downloading the Lapin file": "กำลังดาวน์โหลดไฟล์ Lapin",
+    "The original Lapin file is saved here:": "บันทึกไฟล์ Lapin ต้นฉบับไว้ที่นี่แล้ว:",
+    "Open in a new Lapin window": "เปิดในหน้าต่าง Lapin ใหม่",
+    "Show in folder": "แสดงในโฟลเดอร์",
+    "An original Lapin file is on the server for this version.": "มีไฟล์ Lapin ต้นฉบับบนเซิร์ฟเวอร์สำหรับเวอร์ชันนี้",
+    "There is no Lapin file on the server for this version: the IFC is imported.": "ไม่มีไฟล์ Lapin บนเซิร์ฟเวอร์สำหรับเวอร์ชันนี้: จะนำเข้า IFC"
   },
   "patterns": [
     [

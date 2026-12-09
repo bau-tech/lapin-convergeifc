@@ -45,11 +45,19 @@ Under **Drawings**, Send lists the project's floor plans and sections. Each one 
 
 A stepped section, or one that is not upright, is sent but not placed. The list after the send says which drawings were placed. A server that cannot place sections yet takes them as plain drawings.
 
+## The Lapin file
+
+**Also send the Lapin file** (on by default, remembered) sends the project's own file next to the IFC, right after it, as `House.lapin` beside `House.ifc`: a new version of the same file each time. An IFC cannot carry everything of a Lapin project; the Lapin file does, so getting the model back loses nothing. It is the whole project with its history: everyone who can read the server project can download it. Turn the box off for a project whose history should stay with you. If the Lapin file cannot be sent (a file that was issued on the server, say), the IFC is sent all the same and the dialog says why.
+
+The two are paired by the server's own upload times: the Lapin file belongs to the IFC version it was sent with. An IFC version that came from another program later has no Lapin file, and is imported.
+
 ## Getting
 
 1. Choose **File → Collaborate → Converge IFC: Get…**.
 2. Choose the **Project**, the **File** (`.ifc` or `.ifczip`) and the **Version** (the current one by default, marked ●). The dialog shows the model's picture when the server has one (move the mouse across it to turn the model): it is taken when someone opens the model in the server's 3D viewer, and shows the newest version that has a picture.
 3. **Get…**: Lapin downloads it to its own folder for that file (`%LOCALAPPDATA%\lapin-converge\files`, one folder per server file, the same for every version), checks it against the server's checksum and opens the **Import IFC** dialog, where you choose what comes in and how: recognised as Lapin elements, as references, or **linked**.
+
+When the server holds the Lapin file that goes with the version you chose, **Original Lapin file: nothing lost** is offered, and chosen by default; **The IFC, imported** takes the IFC as before. The original is downloaded and checked, then saved in the same folder, and the dialog stays open with its path and two buttons: **Open in a new Lapin window** (the project open here is left as it is) and **Show in folder**.
 
 A zipped file is saved unpacked. A download that is damaged, or larger than the server said the file is, is refused: nothing of it is kept, and a file already at that place stays as it was.
 

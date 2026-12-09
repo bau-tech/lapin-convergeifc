@@ -58,7 +58,18 @@
     "BCF topics got from Converge IFC.": "ຮັບຫົວຂໍ້ BCF ຈາກ Converge IFC ແລ້ວ.",
     "Sending the topics": "ກຳລັງສົ່ງຫົວຂໍ້",
     "Getting the topics": "ກຳລັງຮັບຫົວຂໍ້",
-    "Sending topics": "ກຳລັງສົ່ງຫົວຂໍ້"
+    "Sending topics": "ກຳລັງສົ່ງຫົວຂໍ້",
+    "Also send the Lapin file": "ສົ່ງໄຟລ໌ Lapin ນຳ",
+    "Original Lapin file: nothing lost": "ໄຟລ໌ Lapin ຕົ້ນສະບັບ: ບໍ່ສູນເສຍຫຍັງ",
+    "The IFC, imported": "IFC, ນຳເຂົ້າ",
+    "The Lapin file is the whole project, with its history: everyone who can read this server project can download it.": "ໄຟລ໌ Lapin ແມ່ນໂຄງການທັງໝົດພ້ອມປະຫວັດ: ທຸກຄົນທີ່ອ່ານໂຄງການເຊີບເວີນີ້ໄດ້ສາມາດດາວໂຫຼດໄດ້.",
+    "Saving the Lapin file": "ກຳລັງບັນທຶກໄຟລ໌ Lapin",
+    "Downloading the Lapin file": "ກຳລັງດາວໂຫຼດໄຟລ໌ Lapin",
+    "The original Lapin file is saved here:": "ໄຟລ໌ Lapin ຕົ້ນສະບັບຖືກບັນທຶກທີ່ນີ້:",
+    "Open in a new Lapin window": "ເປີດໃນໜ້າຕ່າງ Lapin ໃໝ່",
+    "Show in folder": "ສະແດງໃນໂຟນເດີ",
+    "An original Lapin file is on the server for this version.": "ມີໄຟລ໌ Lapin ຕົ້ນສະບັບໃນເຊີບເວີສຳລັບເວີຊັນນີ້.",
+    "There is no Lapin file on the server for this version: the IFC is imported.": "ບໍ່ມີໄຟລ໌ Lapin ໃນເຊີບເວີສຳລັບເວີຊັນນີ້: IFC ຈະຖືກນຳເຂົ້າ."
   },
   "patterns": [
     [

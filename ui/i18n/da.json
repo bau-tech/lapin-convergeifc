@@ -58,7 +58,18 @@
     "BCF topics got from Converge IFC.": "BCF-emner hentet fra Converge IFC.",
     "Sending the topics": "Sender emnerne",
     "Getting the topics": "Henter emnerne",
-    "Sending topics": "Sender emner"
+    "Sending topics": "Sender emner",
+    "Also send the Lapin file": "Send også Lapin-filen",
+    "Original Lapin file: nothing lost": "Original Lapin-fil: intet går tabt",
+    "The IFC, imported": "IFC-filen, importeret",
+    "The Lapin file is the whole project, with its history: everyone who can read this server project can download it.": "Lapin-filen er hele projektet med dets historik: alle, der kan læse dette serverprojekt, kan hente den.",
+    "Saving the Lapin file": "Gemmer Lapin-filen",
+    "Downloading the Lapin file": "Henter Lapin-filen",
+    "The original Lapin file is saved here:": "Den originale Lapin-fil er gemt her:",
+    "Open in a new Lapin window": "Åbn i et nyt Lapin-vindue",
+    "Show in folder": "Vis i mappen",
+    "An original Lapin file is on the server for this version.": "Der ligger en original Lapin-fil på serveren til denne version.",
+    "There is no Lapin file on the server for this version: the IFC is imported.": "Der er ingen Lapin-fil på serveren til denne version: IFC-filen importeres."
   },
   "patterns": [
     [

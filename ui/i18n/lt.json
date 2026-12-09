@@ -58,7 +58,18 @@
     "BCF topics got from Converge IFC.": "BCF temos gautos iš Converge IFC.",
     "Sending the topics": "Siunčiamos temos",
     "Getting the topics": "Gaunamos temos",
-    "Sending topics": "Siunčiamos temos"
+    "Sending topics": "Siunčiamos temos",
+    "Also send the Lapin file": "Siųsti ir Lapin failą",
+    "Original Lapin file: nothing lost": "Originalus Lapin failas: nieko nepraradote",
+    "The IFC, imported": "IFC, importuotas",
+    "The Lapin file is the whole project, with its history: everyone who can read this server project can download it.": "Lapin failas yra visas projektas su istorija: jį gali atsisiųsti kiekvienas, galintis skaityti šį serverio projektą.",
+    "Saving the Lapin file": "Išsaugomas Lapin failas",
+    "Downloading the Lapin file": "Atsisiunčiamas Lapin failas",
+    "The original Lapin file is saved here:": "Originalus Lapin failas išsaugotas čia:",
+    "Open in a new Lapin window": "Atidaryti naujame Lapin lange",
+    "Show in folder": "Rodyti aplanke",
+    "An original Lapin file is on the server for this version.": "Serveryje yra originalus šios versijos Lapin failas.",
+    "There is no Lapin file on the server for this version: the IFC is imported.": "Serveryje nėra šios versijos Lapin failo: importuojamas IFC."
   },
   "patterns": [
     [

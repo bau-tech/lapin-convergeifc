@@ -58,7 +58,18 @@
     "BCF topics got from Converge IFC.": "Subiecte BCF preluate din Converge IFC.",
     "Sending the topics": "Se trimit subiectele",
     "Getting the topics": "Se preiau subiectele",
-    "Sending topics": "Se trimit subiectele"
+    "Sending topics": "Se trimit subiectele",
+    "Also send the Lapin file": "Trimite și fișierul Lapin",
+    "Original Lapin file: nothing lost": "Fișierul Lapin original: nu se pierde nimic",
+    "The IFC, imported": "IFC-ul, importat",
+    "The Lapin file is the whole project, with its history: everyone who can read this server project can download it.": "Fișierul Lapin este întregul proiect cu istoricul lui: oricine poate citi acest proiect de pe server îl poate descărca.",
+    "Saving the Lapin file": "Se salvează fișierul Lapin",
+    "Downloading the Lapin file": "Se descarcă fișierul Lapin",
+    "The original Lapin file is saved here:": "Fișierul Lapin original e salvat aici:",
+    "Open in a new Lapin window": "Deschide într-o fereastră Lapin nouă",
+    "Show in folder": "Arată în folder",
+    "An original Lapin file is on the server for this version.": "Pe server există un fișier Lapin original pentru această versiune.",
+    "There is no Lapin file on the server for this version: the IFC is imported.": "Pe server nu există un fișier Lapin pentru această versiune: se importă IFC-ul."
   },
   "patterns": [
     [

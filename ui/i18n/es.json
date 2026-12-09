@@ -58,7 +58,18 @@
     "BCF topics got from Converge IFC.": "Temas BCF obtenidos de Converge IFC.",
     "Sending the topics": "Enviando los temas",
     "Getting the topics": "Obteniendo los temas",
-    "Sending topics": "Enviando temas"
+    "Sending topics": "Enviando temas",
+    "Also send the Lapin file": "Enviar también el archivo de Lapin",
+    "Original Lapin file: nothing lost": "Archivo original de Lapin: no se pierde nada",
+    "The IFC, imported": "El IFC, importado",
+    "The Lapin file is the whole project, with its history: everyone who can read this server project can download it.": "El archivo de Lapin es el proyecto entero con su historial: quien pueda leer este proyecto del servidor puede descargarlo.",
+    "Saving the Lapin file": "Guardando el archivo de Lapin",
+    "Downloading the Lapin file": "Descargando el archivo de Lapin",
+    "The original Lapin file is saved here:": "El archivo original de Lapin se guardó aquí:",
+    "Open in a new Lapin window": "Abrir en una ventana nueva de Lapin",
+    "Show in folder": "Mostrar en la carpeta",
+    "An original Lapin file is on the server for this version.": "Hay un archivo original de Lapin en el servidor para esta versión.",
+    "There is no Lapin file on the server for this version: the IFC is imported.": "No hay archivo de Lapin en el servidor para esta versión: se importa el IFC."
   },
   "patterns": [
     [

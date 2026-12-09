@@ -8,7 +8,7 @@ import { useEffect, useState } from 'react';
 import { useUi } from '@lapin/sdk';
 import { X } from 'lucide-react';
 import { backdropClose } from './backdrop';
-import { getFromServer, gettable, listFiles, listVersions, useConverge, type ConvergeFile, type ConvergeVersion } from './convergeifc';
+import { findNative, getFromServer, getNativeFromServer, gettable, listFiles, listVersions, openNative, revealFile, useConverge, type ConvergeFile, type ConvergeVersion, type NativeFound } from './convergeifc';
 import { TurntablePreview, useModelPreview } from './ModelPreview';
 import { message, SignedIn, SignInButton, SignInFields, useAccountProjects, useSignInForm } from './ConvergeAccount';
 
@@ -25,6 +25,13 @@ export function ConvergeGetDialog() {
   const [versions, setVersions] = useState<ConvergeVersion[]>([]);
   const [version, setVersion] = useState(0);
   const [busy, setBusy] = useState(false);
+  /** The original Lapin file of the chosen version, when the server has it, and whether to take it (the default) instead of the IFC. */
+  const [native, setNative] = useState<NativeFound | null>(null);
+  const [useNative, setUseNative] = useState(true);
+  /** The original Lapin file just got: where it is kept, to be opened or shown. */
+  const [kept, setKept] = useState<string | null>(null);
+  /** Whether the server has been asked for the chosen version's Lapin file yet, and the answer was not an error. */
+  const [asked, setAsked] = useState(false);
 
   useEffect(() => {
     setFiles(null); setFile('');
@@ -52,15 +59,23 @@ export function ConvergeGetDialog() {
     return () => { live = false; };
   }, [account, file]);
 
+  useEffect(() => {
+    setNative(null); setKept(null); setAsked(false);
+    if (!account || !project || !file || !version) return;
+    let live = true;
+    findNative(project, file, version).then((n) => { if (live) { setNative(n ?? null); setUseNative(true); setAsked(true); } }).catch(() => undefined);
+    return () => { live = false; };
+  }, [account, project, file, version]);
+
   const preview = useModelPreview(account ? file : '');
 
   const chosen = files?.find((f) => f.id === file);
 
   const doGet = async () => {
     if (!chosen) return;
-    setBusy(true); setError(null);
+    setBusy(true); setError(null); setKept(null);
     // On success the Import IFC dialog takes this one's place.
-    try { await getFromServer({ projectId: project, file: chosen, versionNo: version }); } catch (e) { setError(message(e)); } finally { setBusy(false); }
+    try { if (native && useNative) setKept(await getNativeFromServer(native)); else await getFromServer({ projectId: project, file: chosen, versionNo: version }); } catch (e) { setError(message(e)); } finally { setBusy(false); }
   };
 
   return (
@@ -91,6 +106,31 @@ export function ConvergeGetDialog() {
                   ))}
                 </select></dd>
               </dl>
+              {asked && version > 0 && (
+                <p className="muted small" data-testid="converge-native-note">{native ? 'An original Lapin file is on the server for this version.' : 'There is no Lapin file on the server for this version: the IFC is imported.'}</p>
+              )}
+              {native && (
+                <div className="converge-native" style={{ margin: '8px 0' }} data-testid="converge-native">
+                  <label style={{ display: 'flex', gap: 6, alignItems: 'baseline' }}>
+                    <input type="radio" name="converge-source" checked={useNative} disabled={busy} onChange={() => setUseNative(true)} />
+                    <span>Original Lapin file: nothing lost <span className="muted" data-no-i18n>{native.revisionCode}</span></span>
+                  </label>
+                  <label style={{ display: 'flex', gap: 6, alignItems: 'baseline' }}>
+                    <input type="radio" name="converge-source" checked={!useNative} disabled={busy} onChange={() => setUseNative(false)} />
+                    <span>The IFC, imported</span>
+                  </label>
+                </div>
+              )}
+              {kept && (
+                <div className="converge-native-kept" style={{ margin: '8px 0' }} data-testid="converge-native-kept">
+                  <p className="small">The original Lapin file is saved here:</p>
+                  <p className="small" data-no-i18n style={{ wordBreak: 'break-all' }}>{kept}</p>
+                  <div style={{ display: 'flex', gap: 6 }}>
+                    <button type="button" className="btn primary" data-action="converge-open-native" onClick={() => void openNative(kept).catch((e) => setError(message(e)))}>Open in a new Lapin window</button>
+                    <button type="button" className="btn" data-action="converge-reveal" onClick={() => void revealFile(kept).catch((e) => setError(message(e)))}>Show in folder</button>
+                  </div>
+                </div>
+              )}
               {preview && <TurntablePreview src={preview} />}
               <p className="muted small">The file is saved on this computer, its checksum checked, then the Import IFC dialog opens: bring it in recognised, as references or linked. Saving a newer version over a linked file updates the link.</p>
             </>

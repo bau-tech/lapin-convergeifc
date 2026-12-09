@@ -11,7 +11,7 @@
     "screenshot-4.webp",
     "screenshot-5.webp"
   ],
-  "version": "1.0.1",
+  "version": "1.1.2",
   "author": {
     "name": "bau-tech",
     "github": "bau-tech"
@@ -54,7 +54,7 @@
   "ui": {},
   "sdk": "1.1",
   "contents": {
-    "file": "bau-tech.convergeifc-1.0.1.lapinext",
+    "file": "bau-tech.convergeifc-1.1.2.lapinext",
     "items": [
       "File → Collaborate → Converge IFC: Send…",
       "File → Collaborate → Converge IFC: Get…",

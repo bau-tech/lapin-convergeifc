@@ -58,7 +58,18 @@
     "BCF topics got from Converge IFC.": "Τα θέματα BCF ελήφθησαν από το Converge IFC.",
     "Sending the topics": "Αποστολή θεμάτων",
     "Getting the topics": "Λήψη θεμάτων",
-    "Sending topics": "Αποστολή θεμάτων"
+    "Sending topics": "Αποστολή θεμάτων",
+    "Also send the Lapin file": "Αποστολή και του αρχείου Lapin",
+    "Original Lapin file: nothing lost": "Πρωτότυπο αρχείο Lapin: δεν χάνεται τίποτα",
+    "The IFC, imported": "Το IFC, εισαγόμενο",
+    "The Lapin file is the whole project, with its history: everyone who can read this server project can download it.": "Το αρχείο Lapin είναι ολόκληρο το έργο με το ιστορικό του: όποιος μπορεί να διαβάσει αυτό το έργο του διακομιστή μπορεί να το κατεβάσει.",
+    "Saving the Lapin file": "Αποθήκευση του αρχείου Lapin",
+    "Downloading the Lapin file": "Λήψη του αρχείου Lapin",
+    "The original Lapin file is saved here:": "Το πρωτότυπο αρχείο Lapin αποθηκεύτηκε εδώ:",
+    "Open in a new Lapin window": "Άνοιγμα σε νέο παράθυρο Lapin",
+    "Show in folder": "Εμφάνιση στον φάκελο",
+    "An original Lapin file is on the server for this version.": "Υπάρχει πρωτότυπο αρχείο Lapin στον διακομιστή για αυτή την έκδοση.",
+    "There is no Lapin file on the server for this version: the IFC is imported.": "Δεν υπάρχει αρχείο Lapin στον διακομιστή για αυτή την έκδοση: το IFC εισάγεται."
   },
   "patterns": [
     [

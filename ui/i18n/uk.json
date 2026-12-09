@@ -58,7 +58,18 @@
     "BCF topics got from Converge IFC.": "Теми BCF отримано з Converge IFC.",
     "Sending the topics": "Надсилання тем",
     "Getting the topics": "Отримання тем",
-    "Sending topics": "Надсилання тем"
+    "Sending topics": "Надсилання тем",
+    "Also send the Lapin file": "Надіслати також файл Lapin",
+    "Original Lapin file: nothing lost": "Початковий файл Lapin: нічого не втрачається",
+    "The IFC, imported": "IFC, імпортований",
+    "The Lapin file is the whole project, with its history: everyone who can read this server project can download it.": "Файл Lapin — це весь проєкт з його історією: завантажити його може кожен, хто може читати цей проєкт на сервері.",
+    "Saving the Lapin file": "Збереження файлу Lapin",
+    "Downloading the Lapin file": "Завантаження файлу Lapin",
+    "The original Lapin file is saved here:": "Початковий файл Lapin збережено тут:",
+    "Open in a new Lapin window": "Відкрити в новому вікні Lapin",
+    "Show in folder": "Показати в папці",
+    "An original Lapin file is on the server for this version.": "На сервері є початковий файл Lapin для цієї версії.",
+    "There is no Lapin file on the server for this version: the IFC is imported.": "На сервері немає файлу Lapin для цієї версії: імпортується IFC."
   },
   "patterns": [
     [
