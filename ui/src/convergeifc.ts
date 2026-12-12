@@ -9,7 +9,7 @@
  */
 
 import { create } from 'zustand';
-import { beginProgress, call, deleteSecret, endProgress, isDesktop, notify, openIfcImport, readSecret, t, useUi, writeSecret } from '@lapin/sdk';
+import sdk, { beginProgress, call, deleteSecret, endProgress, isDesktop, notify, openIfcImport, readSecret, t, useUi, writeSecret } from '@lapin/sdk';
 
 export interface ConvergeAccount { server: string; name?: string | null; email?: string | null }
 export interface ConvergeProject { id: string; code: string; name: string; canUpload: boolean; roles: string[] }
@@ -275,6 +275,26 @@ export async function getNativeFromServer(n: NativeFound): Promise<string> {
   try { got = await ask<ConvergeFetched>('convergeifc.fetch', { containerId: n.id, versionNo: n.versionNo, path: target }, true); }
   finally { endProgress(); }
   return got.path;
+}
+
+/** Opens a project file in the window it is called from: SDK 1.4's `openProject`. */
+export type OpenHere = (path: string) => Promise<boolean>;
+/** The SDK's `openProject` when this Lapin has it (SDK 1.4 or newer), else null: read from the object, not imported, so one package runs on both. */
+export const openerOf = (api: unknown): OpenHere | null => {
+  const f = (api as { openProject?: unknown } | null | undefined)?.openProject;
+  return typeof f === 'function' ? (f as OpenHere) : null;
+};
+export const canOpenHere = () => openerOf(sdk) !== null;
+/**
+ * The original Lapin file opened in this window, as File → Open does (unsaved work asked about first): true when it opened, and the
+ * dialog closes; false when the user kept the open project or it did not open (Lapin says why).
+ */
+export async function openNativeHere(path: string): Promise<boolean> {
+  const open = openerOf(sdk);
+  if (!open) return false;
+  const opened = await open(path);
+  if (opened) useUi.setState({ dialog: null });
+  return opened;
 }
 
 /** The original Lapin file opened in a new Lapin window; the project open here is left as it is. */

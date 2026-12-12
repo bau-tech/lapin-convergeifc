@@ -69,7 +69,8 @@
     "Open in a new Lapin window": "Atidaryti naujame Lapin lange",
     "Show in folder": "Rodyti aplanke",
     "An original Lapin file is on the server for this version.": "Serveryje yra originalus šios versijos Lapin failas.",
-    "There is no Lapin file on the server for this version: the IFC is imported.": "Serveryje nėra šios versijos Lapin failo: importuojamas IFC."
+    "There is no Lapin file on the server for this version: the IFC is imported.": "Serveryje nėra šios versijos Lapin failo: importuojamas IFC.",
+    "Open in this window": "Atidaryti šiame lange"
   },
   "patterns": [
     [

@@ -4,4 +4,6 @@ const none = () => undefined;
 export const beginProgress = none, call = none, deleteSecret = none, endProgress = none, isDesktop = () => false, notify = none,
   openIfcImport = none, pickPath = none, projectTitle = () => 'Project', readSecret = none, t = (s: string) => s, writeSecret = none;
 export const useUi = { setState: none };
+const sdk: Record<string, unknown> = {};
+export default sdk;
 export const useSession = none;

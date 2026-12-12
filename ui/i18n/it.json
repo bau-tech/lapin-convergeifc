@@ -69,7 +69,8 @@
     "Open in a new Lapin window": "Apri in una nuova finestra di Lapin",
     "Show in folder": "Mostra nella cartella",
     "An original Lapin file is on the server for this version.": "Sul server c'è un file Lapin originale per questa versione.",
-    "There is no Lapin file on the server for this version: the IFC is imported.": "Sul server non c'è un file Lapin per questa versione: si importa l'IFC."
+    "There is no Lapin file on the server for this version: the IFC is imported.": "Sul server non c'è un file Lapin per questa versione: si importa l'IFC.",
+    "Open in this window": "Apri in questa finestra"
   },
   "patterns": [
     [

@@ -69,7 +69,8 @@
     "Open in a new Lapin window": "在新的 Lapin 窗口中打开",
     "Show in folder": "在文件夹中显示",
     "An original Lapin file is on the server for this version.": "服务器上有此版本的原始 Lapin 文件。",
-    "There is no Lapin file on the server for this version: the IFC is imported.": "服务器上没有此版本的 Lapin 文件：将导入 IFC。"
+    "There is no Lapin file on the server for this version: the IFC is imported.": "服务器上没有此版本的 Lapin 文件：将导入 IFC。",
+    "Open in this window": "在此窗口中打开"
   },
   "patterns": [
     [

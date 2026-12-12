@@ -69,7 +69,8 @@
     "Open in a new Lapin window": "ເປີດໃນໜ້າຕ່າງ Lapin ໃໝ່",
     "Show in folder": "ສະແດງໃນໂຟນເດີ",
     "An original Lapin file is on the server for this version.": "ມີໄຟລ໌ Lapin ຕົ້ນສະບັບໃນເຊີບເວີສຳລັບເວີຊັນນີ້.",
-    "There is no Lapin file on the server for this version: the IFC is imported.": "ບໍ່ມີໄຟລ໌ Lapin ໃນເຊີບເວີສຳລັບເວີຊັນນີ້: IFC ຈະຖືກນຳເຂົ້າ."
+    "There is no Lapin file on the server for this version: the IFC is imported.": "ບໍ່ມີໄຟລ໌ Lapin ໃນເຊີບເວີສຳລັບເວີຊັນນີ້: IFC ຈະຖືກນຳເຂົ້າ.",
+    "Open in this window": "ເປີດໃນໜ້າຕ່າງນີ້"
   },
   "patterns": [
     [

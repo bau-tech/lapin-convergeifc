@@ -69,7 +69,8 @@
     "Open in a new Lapin window": "เปิดในหน้าต่าง Lapin ใหม่",
     "Show in folder": "แสดงในโฟลเดอร์",
     "An original Lapin file is on the server for this version.": "มีไฟล์ Lapin ต้นฉบับบนเซิร์ฟเวอร์สำหรับเวอร์ชันนี้",
-    "There is no Lapin file on the server for this version: the IFC is imported.": "ไม่มีไฟล์ Lapin บนเซิร์ฟเวอร์สำหรับเวอร์ชันนี้: จะนำเข้า IFC"
+    "There is no Lapin file on the server for this version: the IFC is imported.": "ไม่มีไฟล์ Lapin บนเซิร์ฟเวอร์สำหรับเวอร์ชันนี้: จะนำเข้า IFC",
+    "Open in this window": "เปิดในหน้าต่างนี้"
   },
   "patterns": [
     [

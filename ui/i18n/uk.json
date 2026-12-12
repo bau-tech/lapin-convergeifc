@@ -69,7 +69,8 @@
     "Open in a new Lapin window": "Відкрити в новому вікні Lapin",
     "Show in folder": "Показати в папці",
     "An original Lapin file is on the server for this version.": "На сервері є початковий файл Lapin для цієї версії.",
-    "There is no Lapin file on the server for this version: the IFC is imported.": "На сервері немає файлу Lapin для цієї версії: імпортується IFC."
+    "There is no Lapin file on the server for this version: the IFC is imported.": "На сервері немає файлу Lapin для цієї версії: імпортується IFC.",
+    "Open in this window": "Відкрити в цьому вікні"
   },
   "patterns": [
     [

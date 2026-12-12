@@ -69,7 +69,8 @@
     "Open in a new Lapin window": "Άνοιγμα σε νέο παράθυρο Lapin",
     "Show in folder": "Εμφάνιση στον φάκελο",
     "An original Lapin file is on the server for this version.": "Υπάρχει πρωτότυπο αρχείο Lapin στον διακομιστή για αυτή την έκδοση.",
-    "There is no Lapin file on the server for this version: the IFC is imported.": "Δεν υπάρχει αρχείο Lapin στον διακομιστή για αυτή την έκδοση: το IFC εισάγεται."
+    "There is no Lapin file on the server for this version: the IFC is imported.": "Δεν υπάρχει αρχείο Lapin στον διακομιστή για αυτή την έκδοση: το IFC εισάγεται.",
+    "Open in this window": "Άνοιγμα σε αυτό το παράθυρο"
   },
   "patterns": [
     [

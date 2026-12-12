@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { codeOf, gettable, ifcName, isProjectCode, ISSUED, issued, linkOf, NEW_FILE, overLink, secretKey, sendable, CONVERGE_SERVER, pageServer, sendArgs, nativeName, sendTarget, serverOf, withSent, type ConvergeFile } from '../src/convergeifc';
+import { codeOf, gettable, ifcName, isProjectCode, ISSUED, issued, linkOf, NEW_FILE, overLink, secretKey, sendable, CONVERGE_SERVER, pageServer, sendArgs, nativeName, openerOf, sendTarget, serverOf, withSent, type ConvergeFile } from '../src/convergeifc';
 
 const file = (id: string, fileName: string): ConvergeFile => ({ id, fileName, versionNo: 1, revisionCode: 'P01.1', status: 'WIP', sha256: '', sizeBytes: 1 });
 
@@ -19,7 +19,7 @@ describe('the Converge IFC connector', () => {
       'Sent: Hall.ifc, now at P01.2.', 'Nothing sent: Hall.ifc is already like this on the server, at P01.2.',
       'Also send the Lapin file', 'Original Lapin file: nothing lost', 'The IFC, imported', 'Saving the Lapin file', 'Downloading the Lapin file',
       'The Lapin file is the whole project, with its history: everyone who can read this server project can download it.',
-      'The original Lapin file is saved here:', 'An original Lapin file is on the server for this version.', 'There is no Lapin file on the server for this version: the IFC is imported.', 'Open in a new Lapin window', 'Show in folder'];
+      'The original Lapin file is saved here:', 'Open in this window', 'An original Lapin file is on the server for this version.', 'There is no Lapin file on the server for this version: the IFC is imported.', 'Open in a new Lapin window', 'Show in folder'];
     for (const lang of LANGUAGES) expect(said.filter((s) => !translates(table(lang), s)), lang).toEqual([]);
   });
 
@@ -116,7 +116,15 @@ describe('a new project on the server', () => {
     expect(nativeName('Haus.ifc')).toBe('Haus.lapin');
     expect(nativeName('Haus.IFCZIP')).toBe('Haus.lapin');
     expect(nativeName('Haus v2.ifc')).toBe('Haus v2.lapin');
-    expect(nativeName('a\b/Haus.ifc')).toBe('Haus.lapin');
+    expect(nativeName('x/y/Haus.ifc')).toBe('Haus.lapin');
     expect(nativeName('.ifc')).toBe('model.lapin');
+  });
+
+  it("opens a project in this window only when this Lapin has SDK 1.4's openProject", () => {
+    const open = () => Promise.resolve(true);
+    expect(openerOf({ openProject: open })).toBe(open);
+    expect(openerOf({})).toBeNull();
+    expect(openerOf({ openProject: 'no' })).toBeNull();
+    expect(openerOf(undefined)).toBeNull();
   });
 });

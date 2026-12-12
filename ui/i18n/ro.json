@@ -69,7 +69,8 @@
     "Open in a new Lapin window": "Deschide într-o fereastră Lapin nouă",
     "Show in folder": "Arată în folder",
     "An original Lapin file is on the server for this version.": "Pe server există un fișier Lapin original pentru această versiune.",
-    "There is no Lapin file on the server for this version: the IFC is imported.": "Pe server nu există un fișier Lapin pentru această versiune: se importă IFC-ul."
+    "There is no Lapin file on the server for this version: the IFC is imported.": "Pe server nu există un fișier Lapin pentru această versiune: se importă IFC-ul.",
+    "Open in this window": "Deschide în această fereastră"
   },
   "patterns": [
     [

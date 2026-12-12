@@ -8,7 +8,7 @@ import { useEffect, useState } from 'react';
 import { useUi } from '@lapin/sdk';
 import { X } from 'lucide-react';
 import { backdropClose } from './backdrop';
-import { findNative, getFromServer, getNativeFromServer, gettable, listFiles, listVersions, openNative, revealFile, useConverge, type ConvergeFile, type ConvergeVersion, type NativeFound } from './convergeifc';
+import { canOpenHere, findNative, getFromServer, getNativeFromServer, gettable, listFiles, listVersions, openNative, openNativeHere, revealFile, useConverge, type ConvergeFile, type ConvergeVersion, type NativeFound } from './convergeifc';
 import { TurntablePreview, useModelPreview } from './ModelPreview';
 import { message, SignedIn, SignInButton, SignInFields, useAccountProjects, useSignInForm } from './ConvergeAccount';
 
@@ -126,7 +126,8 @@ export function ConvergeGetDialog() {
                   <p className="small">The original Lapin file is saved here:</p>
                   <p className="small" data-no-i18n style={{ wordBreak: 'break-all' }}>{kept}</p>
                   <div style={{ display: 'flex', gap: 6 }}>
-                    <button type="button" className="btn primary" data-action="converge-open-native" onClick={() => void openNative(kept).catch((e) => setError(message(e)))}>Open in a new Lapin window</button>
+                    {canOpenHere() && <button type="button" className="btn primary" data-action="converge-open-here" onClick={() => void openNativeHere(kept).catch((e) => setError(message(e)))}>Open in this window</button>}
+                    <button type="button" className={canOpenHere() ? 'btn' : 'btn primary'} data-action="converge-open-native" onClick={() => void openNative(kept).catch((e) => setError(message(e)))}>Open in a new Lapin window</button>
                     <button type="button" className="btn" data-action="converge-reveal" onClick={() => void revealFile(kept).catch((e) => setError(message(e)))}>Show in folder</button>
                   </div>
                 </div>
